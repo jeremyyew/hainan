@@ -132,7 +132,7 @@ g=document.getElementById('calg'),W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const now=new Date(Date.now()+8*36e5),today=now.toISOString().slice(0,10),nh=now.getUTCHours()+now.getUTCMinutes()/60;
 let n=1,st=Math.max(0,Math.min(D.indexOf(today),D.length-1));if(st<0)st=0;
 const f=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return (H%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(H<12?'am':'pm')};
-function draw(){const ds=D.slice(st,st+n),vis=E.filter(e=>ds.includes(e[0]));H0=Math.floor(Math.min(...vis.map(e=>e[1])));H1=Math.ceil(Math.max(...vis.map(e=>e[2])));if(ds.includes(today)){H0=Math.min(H0,Math.floor(nh));H1=Math.max(H1,Math.ceil(nh))}H0=Math.max(0,H0);H1=Math.min(24,H1);g.style.setProperty('--r',H1-H0);g.style.setProperty('--n',ds.length);g.classList.toggle('w7',n==7);g.style.setProperty('--h',n==7?'34px':n==1?'56px':'44px');
+function draw(){const ds=D.slice(st,st+n),vis=E.filter(e=>ds.includes(e[0]));H0=Math.floor(Math.min(...vis.map(e=>e[1])));H1=Math.ceil(Math.max(...vis.map(e=>e[2])));if(ds.includes(today)){H0=Math.min(H0,Math.floor(nh));H1=Math.max(H1,Math.ceil(nh))}H0=Math.max(0,H0);H1=Math.min(24,H1);g.style.setProperty('--r',H1-H0);g.style.setProperty('--n',ds.length);g.classList.toggle('w7',n==7);g.classList.toggle('w1',n==1);g.style.setProperty('--h',n==7?'46px':n==1?'76px':'62px');
 let o='<div></div>';ds.forEach(d=>{const t=new Date(d+'T00:00:00Z');o+=`<a class="calh${d==today?' today':''}" href="#day-${d}">${W[t.getUTCDay()]}<b>${t.getUTCDate()}</b></a>`});
 o+='<div class="calt">';for(let h=H0+1;h<H1;h++)o+=`<span style="top:calc(var(--h)*${h-H0})">${f(h)}</span>`;o+='</div>';
 ds.forEach(d=>{const ev=E.filter(e=>e[0]==d).sort((a,b)=>a[1]-b[1]),col=[],ends=[];
@@ -175,4 +175,4 @@ const days=document.querySelector(".days"),dn0=1,cw=document.querySelector(".cal
 var dn=document.querySelector(".daynav");if(dn){const h=mk();dn.after(h);hs.push(h)}if(cw){const h=mk();cw.prepend(h);hs.push(h)}
 const kill=()=>{hs.forEach(h=>h.classList.add("gone"));try{localStorage.setItem("shint","1")}catch(e){}};
 if(k)hs.forEach(h=>h.classList.add("gone"));
-[days,cw,dn].forEach(e=>e&&(e.addEventListener("touchmove",kill,{passive:true}),e.addEventListener("click",ev=>{if(ev.target.closest(".swa"))kill()})))}</script></body></html>
+[days,cw,dn].forEach(e=>e&&(e.addEventListener("touchmove",kill,{passive:true}),e.addEventListener("click",ev=>{if(ev.target.closest(".swa"))kill()})))}</script><style>.calg{grid-template-columns:40px repeat(var(--n),1fr)}.calt span{font-size:11px}.ev{font-size:15px;line-height:1.25;padding:3px 6px}.ev small{font-size:12px}.ev i{font-size:12px}.calg:not(.w7):not(.w1) .ev{font-size:13px}.calg.w7 .ev{font-size:11px;padding:1px 3px}.calg.w7 .ev i{display:none}.calh{font-size:13px}</style></body></html>
